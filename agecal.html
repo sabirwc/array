@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Age Calculator</title>
+</head>
+<body>
+  
+<input type="date" name="" id="userDate">
+<input type="time" name="" id="userTime"><br>
+<button onclick="ageCal()">save</button><br>
+<label>years</label>
+<input type="text" name="" id="year"><br>
+<label>months</label>
+<input type="text" name="" id="month"><br>
+<label>days</label>
+<input type="text" name="" id="day"><br>
+<label>hourss</label>
+<input type="text" name="" id="houre"><br>
+<label>min</label>
+<input type="text" name="" id="min><br>
+
+<label></label>
+</body>
+<script>
+   
+     function ageCal() {
+         var userDate = document.getElementById('userDate').value;
+     var userTime = document.getElementById('userTime').value;
+        //alert('hello');
+       // console.log(userDate);
+        //console.log(userTime);
+        var year = document.getElementById('year');
+         var month = document.getElementById('month');
+          var day = document.getElementById('day');
+        var currentDate = new Date();
+        var userTimeZone = new Date(userDate + " " + userTime);
+       // console.log(currentDate);
+        //console.log(userTimeZone);
+        var difMilsec =currentDate- userTimeZone;
+        //console.log(difMilsec);
+      var  years = Math.floor(difMilsec / (1000*60*60*24 *365.25));
+     var  months = Math.floor(difMilsec % (1000*60*60*24 *365.25)/(1000*60*60*24*30));
+       var days = Math.floor((difMilsec % 1000*60*60*24*30)/(1000*60*60*24));
+       year.value = years;
+       month.value = months;
+       day.value = days;
+     }
+</script>
+</html>
